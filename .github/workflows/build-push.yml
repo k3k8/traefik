@@ -26,11 +26,13 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version-file: webui/.nvmrc
 
       - name: Build WebUI
         working-directory: webui
         run: |
+          # Node 25 and later no longer ship corepack. Same pin as template-webui.yaml.
+          npm i -g corepack@0.36.0 --ignore-scripts
           corepack enable
           yarn install
           yarn build
